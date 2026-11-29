@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
 import * as echarts from 'echarts'
 
 const barChartRef = ref<HTMLElement | null>(null)

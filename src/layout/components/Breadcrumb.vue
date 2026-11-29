@@ -28,9 +28,7 @@
     </header>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { useRouter } from 'vue-router'
 import { openExternalLink } from '@/utils'
 import { useUserStore } from '@/stores/user'
 

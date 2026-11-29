@@ -39,10 +39,8 @@
     </div>
 </template>
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { http } from "@/utils/request";
 const router = useRouter()

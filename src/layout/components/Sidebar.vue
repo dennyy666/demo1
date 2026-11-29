@@ -25,7 +25,6 @@
 <script setup lang="ts">
 import { openExternalLink } from '@/utils'
 import logoImg from '@/assets/mlogo.png'
-import { useRouter } from 'vue-router'
 
 const router = useRouter()
 const baidu = () => {
