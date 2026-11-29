@@ -27,7 +27,7 @@
             <el-table-column prop="remark" label="备注" show-overflow-tooltip />
             <el-table-column label="操作" fixed="right">
                 <template #default="{ row }">
-                    <el-button type="primary" link @click="openEditDialog(row)">编辑</el-button>
+                    <el-button type="primary" link @click="openEditDialog(row as HeroItem)">编辑</el-button>
                     <el-button type="danger" link @click="deleteHero(row.id, row.name)">删除</el-button>
                 </template>
             </el-table-column>
