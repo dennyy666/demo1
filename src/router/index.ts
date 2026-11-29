@@ -45,7 +45,6 @@ router.beforeEach((to) => {
     return { name: 'login', query: { redirect: to.fullPath } }
   }
 
-  // 3. 其他公开路由直接放行
   return true
 })
 
