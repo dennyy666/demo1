@@ -23,6 +23,11 @@ const router = createRouter({
           name: 'heroManage',
           component: () => import('../views/homeConfiguration/heroManage/HeroManageView.vue'),
         },
+        {
+          path: 'homeConfiguration/echartsExample',
+          name: 'echartsExample',
+          component: () => import('../views/homeConfiguration/echartsExample/EchartsExample.vue'),
+        },        
       ],         
     }     
   ],
