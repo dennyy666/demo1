@@ -6,6 +6,7 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -21,6 +22,7 @@ export default defineConfig({
     Components({
       // ⑧ UI组件/自定义组件自动注册
       dirs: ['src/components'],
+      resolvers: [ElementPlusResolver()],      
       dts: 'src/types/components.d.ts'
     }),        
   ],
