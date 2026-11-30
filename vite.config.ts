@@ -31,4 +31,12 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // 开发服务器配置
+  server: {
+    port: 1234,              // 开发服务器端口
+    open: false,              // 自动打开浏览器
+    host: '0.0.0.0',       // 监听所有地址，可用于局域网访问
+    strictPort: false,    // 端口占用时尝试下一个可用端口
+    cors: true,              // 允许跨域请求
+  },  
 })
