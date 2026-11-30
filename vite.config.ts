@@ -9,6 +9,7 @@ import Components from 'unplugin-vue-components/vite';
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 // https://vite.dev/config/
 export default defineConfig({
+  envDir: './env',  // 指定环境变量目录  
   plugins: [
     vue(),
     vueJsx(),
