@@ -1,5 +1,4 @@
 import { fileURLToPath, URL } from 'node:url'
-
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
@@ -7,7 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-// https://vite.dev/config/
+import { visualizer } from 'rollup-plugin-visualizer'
 export default defineConfig({
   envDir: './env',  // 指定环境变量目录  
   plugins: [
@@ -25,7 +24,13 @@ export default defineConfig({
       dirs: ['src/components'],
       resolvers: [ElementPlusResolver()],      
       dts: 'src/types/components.d.ts'
-    }),        
+    }),  
+    visualizer({
+      filename: 'dist/stats.html',  // 生成分析报告
+      open: true,                   // 构建完成后自动打开
+      gzipSize: true,
+      brotliSize: true,
+    })            
   ],
   resolve: {
     alias: {
@@ -39,5 +44,36 @@ export default defineConfig({
     host: '0.0.0.0',       // 监听所有地址，可用于局域网访问
     strictPort: false,    // 端口占用时尝试下一个可用端口
     cors: true,              // 允许跨域请求
+  },  
+  // 构建配置
+  build: {
+    target: 'es2015',               // 构建目标，后台管理系统可支持较新浏览器
+    outDir: 'dist',                 // 输出目录
+    assetsDir: 'assets',            // 静态资源目录
+    assetsInlineLimit: 4096,        // 小于 4KB 的图片转为 base64
+    minify: 'terser',
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          // 将 Vue 相关库打包到一起
+          if (id.includes('node_modules')) {
+            if (id.includes('vue') || id.includes('vue-router') || id.includes('pinia')) {
+              return 'vendor-vue'
+            }
+            if (id.includes('element-plus') || id.includes('@element-plus')) {
+              return 'vendor-element'
+            }
+            if (id.includes('echarts') || id.includes('zrender')) {
+              return 'vendor-echarts'
+            }
+            if (id.includes('@wangeditor') || id.includes('quill')) {
+              return 'vendor-editor'
+            }
+            // 其他第三方库打包在一个文件中
+            return 'vendor-others'
+          }
+        }
+      }
+    }
   },  
 })
