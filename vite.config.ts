@@ -52,28 +52,38 @@ export default defineConfig({
     assetsDir: 'assets',            // 静态资源目录
     assetsInlineLimit: 4096,        // 小于 4KB 的图片转为 base64
     minify: 'terser',
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: (id) => {
-          // 将 Vue 相关库打包到一起
-          if (id.includes('node_modules')) {
-            if (id.includes('vue') || id.includes('vue-router') || id.includes('pinia')) {
-              return 'vendor-vue'
-            }
-            if (id.includes('element-plus') || id.includes('@element-plus')) {
-              return 'vendor-element'
-            }
-            if (id.includes('echarts') || id.includes('zrender')) {
-              return 'vendor-echarts'
-            }
-            if (id.includes('@wangeditor') || id.includes('quill')) {
-              return 'vendor-editor'
-            }
-            // 其他第三方库打包在一个文件中
-            return 'vendor-others'
-          }
-        }
-      }
-    }
+        codeSplitting: {
+          groups: [
+            // Vue 全家桶（含 @vue/* 运行时）
+            {
+              name: 'vendor-vue',
+              test: /[\\/]node_modules[\\/](vue|vue-router|pinia|@vue)[\\/]/,
+            },
+            // Element Plus 及其官方子包
+            {
+              name: 'vendor-ui',
+              test: /[\\/]node_modules[\\/](element-plus|@element-plus)[\\/]/,
+            },
+            // 图表库：echarts + 渲染引擎 zrender
+            {
+              name: 'vendor-charts',
+              test: /[\\/]node_modules[\\/](echarts|zrender)[\\/]/,
+            },
+            // 工具库：lodash-es、dayjs、axios
+            {
+              name: 'vendor-utils',
+              test: /[\\/]node_modules[\\/](lodash-es|dayjs|axios)[\\/]/,
+            },
+            // 兜底：所有其它三方依赖
+            {
+              name: 'vendor-others',
+              test: /[\\/]node_modules[\\/]/,
+            },
+          ],
+        },
+      },
+    },
   },  
 })
