@@ -4,7 +4,7 @@ import { useLoading } from '@/composables/useLoading'
 
 // 创建 axios 实例
 const service = axios.create({
-  baseURL: '',
+  baseURL: import.meta.env.VITE_API_BASE_URL,
   timeout: import.meta.env.VITE_API_TIMEOUT,
   withCredentials: true,   // 跨域携带 Cookie
 })
