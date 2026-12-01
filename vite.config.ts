@@ -60,26 +60,31 @@ export default defineConfig({
             {
               name: 'vendor-vue',
               test: /[\\/]node_modules[\\/](vue|vue-router|pinia|@vue)[\\/]/,
+              priority: 10,
             },
             // Element Plus 及其官方子包
             {
               name: 'vendor-ui',
               test: /[\\/]node_modules[\\/](element-plus|@element-plus)[\\/]/,
+              priority: 10,
             },
             // 图表库：echarts + 渲染引擎 zrender
             {
               name: 'vendor-charts',
               test: /[\\/]node_modules[\\/](echarts|zrender)[\\/]/,
+              priority: 10,
             },
             // 工具库：lodash-es、dayjs、axios
             {
               name: 'vendor-utils',
               test: /[\\/]node_modules[\\/](lodash-es|dayjs|axios)[\\/]/,
+              priority: 10,
             },
             // 兜底：所有其它三方依赖
             {
               name: 'vendor-others',
               test: /[\\/]node_modules[\\/]/,
+              priority: 1,
             },
           ],
         },
