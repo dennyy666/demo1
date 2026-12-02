@@ -27,7 +27,12 @@ const router = createRouter({
           path: 'homeConfiguration/echartsExample',
           name: 'echartsExample',
           component: () => import('../views/homeConfiguration/echartsExample/EchartsExample.vue'),
-        },        
+        },    
+        {
+          path: 'formManage/updatePassword',
+          name: 'updatePassword',
+          component: () => import('../views/formManage/updatePassword/UpdatePassword.vue'),
+        },            
       ],         
     }     
   ],

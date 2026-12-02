@@ -15,6 +15,7 @@
     </el-sub-menu>
     <el-sub-menu index="2">
       <template #title>表单管理</template>
+      <el-menu-item index="/layout/formManage/updatePassword">更新密码</el-menu-item>
       <el-menu-item index="">个人信息</el-menu-item>
       <el-menu-item index="">审核管理</el-menu-item>
     </el-sub-menu>
