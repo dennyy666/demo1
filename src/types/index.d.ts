@@ -1,4 +1,18 @@
 import 'axios'
+import 'vue-router'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** 页面/菜单标题 */
+    title?: string
+    /** 公开页面：无需登录 */
+    public?: boolean
+    /** 不在菜单中展示 */
+    hidden?: boolean
+    /** 菜单图标（预留） */
+    icon?: string
+  }
+}
 
 declare module 'axios' {
   export interface InternalAxiosRequestConfig {
