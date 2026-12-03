@@ -13,7 +13,8 @@
                             <el-input v-model="form.password" placeholder="请输入密码" show-password />
                         </el-form-item>
                         <el-form-item>
-                            <el-button class="login-button" type="primary" native-type="submit">登录</el-button>
+                            <el-button class="login-button" type="primary" native-type="submit"
+                                :disabled="loading">登录</el-button>
                         </el-form-item>
                         <el-form-item>
                             <el-checkbox>记住账号/密码</el-checkbox>
@@ -22,12 +23,12 @@
                     <div class="tips f-vertical">
                         <el-button type="primary" class="green" @click="copy('姬虚空')">点击复制</el-button>
                         <div>账号: 姬虚空; 密码: 随便填</div>
-                        <el-button type="primary" @click="performLogin('姬虚空')">一键登录</el-button>
+                        <el-button type="primary" @click="performLogin('姬虚空')" :disabled="loading">一键登录</el-button>
                     </div>
                     <div class="tips f-vertical">
                         <el-button type="primary" class="green" @click="copy('酒剑仙')">点击复制</el-button>
                         <div>账号: 酒剑仙; 密码: 随便填</div>
-                        <el-button type="primary" @click="performLogin('酒剑仙')">一键登录</el-button>
+                        <el-button type="primary" @click="performLogin('酒剑仙')" :disabled="loading">一键登录</el-button>
                     </div>
                 </div>
             </div>
@@ -43,6 +44,7 @@ import type { FormInstance, FormRules } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
 import { http } from "@/utils/request";
+const loading = ref(false)
 const router = useRouter()
 const route = useRoute()
 interface LoginForm {
@@ -74,12 +76,14 @@ const userInfos: UserInfo[] = [
 ]
 
 const handleSubmit = async () => {
+    if (loading.value) return
     if (!formRef.value) return
     try {
         await formRef.value.validate()
     } catch {
         return
     }
+    loading.value = true
     performLogin(form.account, form.password)
 }
 
@@ -104,6 +108,8 @@ const performLogin = async (account: string, _password = '123456') => {
     }).catch(error => {
         console.error('登录失败:', error)
         ElMessage.error('登录失败，请检查网络或服务器')
+    }).finally(() => {
+        loading.value = false
     })
 }
 
