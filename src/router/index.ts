@@ -32,7 +32,22 @@ const router = createRouter({
           path: 'formManage/updatePassword',
           name: 'updatePassword',
           component: () => import('../views/formManage/updatePassword/UpdatePassword.vue'),
-        },            
+        },    
+        {
+          path: 'productCenter/productList',
+          name: 'productList',
+          component: () => import('../views/productCenter/productList/ProductList.vue'),
+        },
+        {
+          path: 'productCenter/productPublish',
+          name: 'productPublish',
+          component: () => import('../views/productCenter/productPublish/ProductPublish.vue'),
+        },
+        {
+          path: 'productCenter/inventoryManagement',
+          name: 'inventoryManagement',
+          component: () => import('../views/productCenter/inventoryManagement/InventoryManagement.vue'),
+        },
       ],         
     }     
   ],

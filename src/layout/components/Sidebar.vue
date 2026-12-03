@@ -19,7 +19,12 @@
       <el-menu-item index="">个人信息</el-menu-item>
       <el-menu-item index="">审核管理</el-menu-item>
     </el-sub-menu>
-    <el-menu-item index="3">svg-图标</el-menu-item>
+    <el-sub-menu index="3">
+      <template #title>商品中心</template>
+      <el-menu-item index="/layout/productCenter/productList">商品列表</el-menu-item>
+      <el-menu-item index="/layout/productCenter/productPublish">商品发布</el-menu-item>
+      <el-menu-item index="/layout/productCenter/inventoryManagement">库存管理</el-menu-item>
+    </el-sub-menu>
     <el-menu-item index="4" @click="openGithub">项目地址</el-menu-item>
   </el-menu>
 </template>
