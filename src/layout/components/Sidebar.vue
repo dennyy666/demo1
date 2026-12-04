@@ -38,9 +38,6 @@ const baidu = () => {
 const jumpNotFound = () => {
   router.push('/pages/homeManage/notFound')
 }
-const openGithub = () => {
-  openExternalLink('https://github.com/dennyy666/vue-manage', '_blank')
-}
 
 </script>
 <style scoped lang="less">
