@@ -28,8 +28,6 @@
 <script setup lang="ts">
 import logoImg from '@/assets/mlogo.png'
 
-const router = useRouter()
-
 </script>
 <style scoped lang="less">
 .head {
