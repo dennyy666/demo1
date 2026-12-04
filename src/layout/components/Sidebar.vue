@@ -25,7 +25,6 @@
       <el-menu-item index="/layout/productCenter/productPublish">商品发布</el-menu-item>
       <el-menu-item index="/layout/productCenter/inventoryManagement">库存管理</el-menu-item>
     </el-sub-menu>
-    <el-menu-item index="4" @click="openGithub">项目地址</el-menu-item>
   </el-menu>
 </template>
 <script setup lang="ts">
