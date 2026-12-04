@@ -10,8 +10,6 @@
       <template #title>首页配置</template>
       <el-menu-item index="/layout/homeConfiguration/heroManage">英雄管理</el-menu-item>
       <el-menu-item index="/layout/homeConfiguration/echartsExample">ECharts 示例</el-menu-item>
-      <el-menu-item index="external-baidu" @click="baidu">百度一下啦</el-menu-item>
-      <el-menu-item index="not-found-demo" @click="jumpNotFound">404 页面</el-menu-item>
     </el-sub-menu>
     <el-sub-menu index="2">
       <template #title>表单管理</template>
@@ -28,16 +26,9 @@
   </el-menu>
 </template>
 <script setup lang="ts">
-import { openExternalLink } from '@/utils'
 import logoImg from '@/assets/mlogo.png'
 
 const router = useRouter()
-const baidu = () => {
-  openExternalLink('https://www.baidu.com', '_blank')
-}
-const jumpNotFound = () => {
-  router.push({ name: 'NotFound' })
-}
 
 </script>
 <style scoped lang="less">
