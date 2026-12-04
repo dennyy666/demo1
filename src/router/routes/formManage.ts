@@ -8,6 +8,18 @@ const formManageRoutes: RouteRecordRaw[] = [
     meta: { title: '更新密码' },
     component: () => import('@/views/formManage/updatePassword/UpdatePassword.vue'),
   },
+  {
+    path: 'formManage/personalInformation',
+    name: 'personalInformation',
+    meta: { title: '个人信息' },
+    component: () => import('@/views/formManage/personalInformation/PersonalInformation.vue'),
+  },
+  {
+    path: 'formManage/auditManagement',
+    name: 'auditManagement',
+    meta: { title: '审核管理' },
+    component: () => import('@/views/formManage/auditManagement/AuditManagement.vue'),
+  },
 ]
 
 export default formManageRoutes
