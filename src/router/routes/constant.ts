@@ -16,6 +16,6 @@ export const constantRoutes: RouteRecordRaw[] = [
     path: '/:pathMatch(.*)*',
     name: 'notFound',
     meta: { hidden: true, title: '404' },
-    component: () => import('@/views/error/NotFound.vue'),
+    component: () => import('@/notFound/NotFound.vue'),
   },
 ]
