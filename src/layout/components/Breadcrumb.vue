@@ -7,6 +7,11 @@
                     <Fold v-else />
                 </el-icon>
             </span>
+            <el-breadcrumb class="breadcrumb" :separator-icon="ArrowRight">
+                <el-breadcrumb-item v-for="item in breadcrumbs" :key="item.path" :to="item.to">
+                    {{ item.title }}
+                </el-breadcrumb-item>
+            </el-breadcrumb>
         </div>
         <div v-if="store.name" class="right">
             <el-dropdown trigger="hover">
@@ -29,10 +34,25 @@
 </template>
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { ArrowRight } from '@element-plus/icons-vue'
 import { openExternalLink } from '@/utils'
 import { useUserStore } from '@/stores/user'
 
 const store = useUserStore()
+
+// ========== 面包屑 ==========
+const route = useRoute()
+
+// 从 route.matched 中提取带 title 的路由记录（布局路由无 title，模块组和页面有）
+const breadcrumbs = computed(() => {
+    const matched = route.matched.filter((item) => item.meta?.title)
+    return matched.map((item, index) => ({
+        path: item.path,
+        title: String(item.meta.title),
+        // 非最后一项，且该路由可导航（有 name 或 redirect）时才生成链接
+        to: index < matched.length - 1 && (item.name || item.redirect) ? item.path : undefined,
+    }))
+})
 
 const avatarUrl = computed(() => {
     const map: Record<string, string> = {
@@ -107,6 +127,19 @@ header {
         .breadcrumb {
             color: #666;
             font-size: 13px;
+
+            :deep(.el-breadcrumb__inner) {
+                color: #666;
+                font-weight: normal;
+            }
+
+            :deep(.el-breadcrumb__inner.is-link:hover) {
+                color: #1890ff;
+            }
+
+            :deep(.el-breadcrumb__separator) {
+                color: #b1b3b8;
+            }
         }
     }
 
