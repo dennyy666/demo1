@@ -49,6 +49,7 @@ export const useMenuStore = defineStore('menu', () => {
   function clearMenus() {
     menus.value = []
     loaded.value = false
+    pending = null
   }
 
   return {
