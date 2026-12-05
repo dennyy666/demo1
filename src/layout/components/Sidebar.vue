@@ -6,7 +6,7 @@
   <div class="line"></div>
   <el-menu active-text-color="#ffd04b" background-color="#001529" text-color="#fff" router :default-active="$route.path"
     :unique-opened="true" style="border-right: none;">
-    <template v-for="menu in menuList" :key="menu.id">
+    <template v-for="menu in menus" :key="menu.id">
       <el-sub-menu v-if="'children' in menu" :index="String(menu.id)">
         <template #title>{{ menu.title }}</template>
         <el-menu-item v-for="child in menu.children" :key="child.id" :index="child.path">
@@ -19,39 +19,19 @@
 </template>
 <script setup lang="ts">
 import logoImg from '@/assets/mlogo.png'
-import { http } from '@/utils/request'
-
-// ========== 类型定义 ==========
-// 页面菜单项：path 为跳转路径
-interface MenuPage {
-  id: number
-  title: string
-  type: 'page'
-  path: string
-}
-
-// 分组菜单项：children 为子菜单
-interface MenuGroup {
-  id: number
-  title: string
-  children: MenuPage[]
-}
-
-type MenuItem = MenuPage | MenuGroup
+import { storeToRefs } from 'pinia'
+import { useMenuStore } from '@/stores/menu'
 
 // ========== 菜单状态 ==========
-const menuList = ref<MenuItem[]>([])
-
-// 请求静态 menu.json，并渲染到侧边栏
-const fetchMenus = () => {
-  http.get('static/menu.json', { name: 'dennyy666' }).then((res: any) => {
-    menuList.value = res || []
-  })
-}
+const menuStore = useMenuStore()
+const { menus } = storeToRefs(menuStore)
 
 // ========== 生命周期 ==========
+// 组件挂载后请求菜单，已加载过会在 store 内直接复用
 onMounted(() => {
-  fetchMenus()
+  menuStore.fetchMenus().catch(() => {
+    // 错误提示已由请求拦截器统一处理
+  })
 })
 </script>
 <style scoped lang="less">
