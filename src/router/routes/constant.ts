@@ -10,12 +10,12 @@ export const constantRoutes: RouteRecordRaw[] = [
     path: '/login',
     name: 'login',
     meta: { public: true, title: '登录' },
-    component: () => import('@/login/Login.vue'),
+    component: () => import('@/system/Login.vue'),
   },
   {
     path: '/:pathMatch(.*)*',
     name: 'notFound',
     meta: { hidden: true, title: '404' },
-    component: () => import('@/notFound/NotFound.vue'),
+    component: () => import('@/system/NotFound.vue'),
   },
 ]
