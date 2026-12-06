@@ -8,9 +8,22 @@ const homeConfigurationRoutes: RouteRecordRaw[] = [
     children: [
       {
         path: 'heroManage',
-        name: 'heroManage',
+        name: 'heroManageGroup',
         meta: { title: '英雄管理' },
-        component: () => import('@/views/homeConfiguration/heroManage/HeroManageView.vue'),
+        children: [
+          {
+            path: '',
+            name: 'heroManage',
+            component: () => import('@/views/homeConfiguration/heroManage/HeroManageView.vue'),
+          },
+          {
+            // 详情页路由，id 为英雄数据 ID
+            path: 'detail/:id',
+            name: 'heroManageDetail',
+            meta: { title: '英雄详情' },
+            component: () => import('@/views/homeConfiguration/heroManage/HeroDetailView.vue'),
+          },
+        ],
       },
       {
         path: 'echartsExample',

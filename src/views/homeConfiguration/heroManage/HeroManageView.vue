@@ -28,6 +28,7 @@
             <el-table-column label="操作" fixed="right">
                 <template #default="{ row }">
                     <el-button type="primary" link @click="openEditDialog(row as HeroItem)">编辑</el-button>
+                    <el-button type="primary" link @click="viewHero(row as HeroItem)">查看</el-button>
                     <el-button type="danger" link @click="deleteHero(row.id, row.name)">删除</el-button>
                 </template>
             </el-table-column>
@@ -110,6 +111,9 @@ interface SelectOption {
 }
 // ========== 常量 ==========
 const HERO_STORAGE_KEY = 'hero_data'; // localStorage 中保存英雄数据的键名
+
+// ========== 路由 ==========
+const router = useRouter()
 
 // ========== 表格与分页状态 ==========
 const allHeroes = ref<HeroItem[]>([]) // 全部英雄数据，未分页
@@ -252,6 +256,12 @@ const fetchHeroes = () => {
 const handlePageChange = (page: number) => {
     currentPage.value = page;
     applyTablePage();
+}
+
+// ========== 查看详情 ==========
+// 跳转到英雄详情页，路由参数为英雄数据 ID
+const viewHero = (row: HeroItem) => {
+    router.push({ name: 'heroManageDetail', params: { id: row.id } })
 }
 
 // ========== 新增/编辑表单操作 ==========
