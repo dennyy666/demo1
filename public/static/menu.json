@@ -9,13 +9,13 @@
           "id": 11,
           "title": "英雄管理",
           "type": "page",
-          "path": "/layout/homeConfiguration/heroManage"
+          "path": "/layout/home-configuration/hero-manage"
         },
         {
           "id": 12,
           "title": "ECharts 示例",
           "type": "page",
-          "path": "/layout/homeConfiguration/echartsExample"
+          "path": "/layout/home-configuration/echarts-example"
         }
       ]
     },
@@ -27,19 +27,19 @@
           "id": 21,
           "title": "更新密码",
           "type": "page",
-          "path": "/layout/formManage/updatePassword"
+          "path": "/layout/form-manage/update-password"
         },
         {
           "id": 22,
           "title": "个人信息",
           "type": "page",
-          "path": "/layout/formManage/personalInformation"
+          "path": "/layout/form-manage/personal-information"
         },
         {
           "id": 23,
           "title": "审核管理",
           "type": "page",
-          "path": "/layout/formManage/auditManagement"
+          "path": "/layout/form-manage/audit-management"
         }
       ]
     },
@@ -51,19 +51,19 @@
           "id": 31,
           "title": "商品列表",
           "type": "page",
-          "path": "/layout/productCenter/productList"
+          "path": "/layout/product-center/product-list"
         },
         {
           "id": 32,
           "title": "商品发布",
           "type": "page",
-          "path": "/layout/productCenter/productPublish"
+          "path": "/layout/product-center/product-publish"
         },
         {
           "id": 33,
           "title": "库存管理",
           "type": "page",
-          "path": "/layout/productCenter/inventoryManagement"
+          "path": "/layout/product-center/inventory-management"
         }
       ]
     }

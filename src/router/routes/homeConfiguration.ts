@@ -3,11 +3,11 @@ import type { RouteRecordRaw } from 'vue-router'
 // 首页配置模块路由（挂在 /layout 下）
 const homeConfigurationRoutes: RouteRecordRaw[] = [
   {
-    path: 'homeConfiguration',
+    path: 'home-configuration',
     meta: { title: '首页配置' },
     children: [
       {
-        path: 'heroManage',
+        path: 'hero-manage',
         name: 'heroManageGroup',
         meta: { title: '英雄管理' },
         children: [
@@ -26,7 +26,7 @@ const homeConfigurationRoutes: RouteRecordRaw[] = [
         ],
       },
       {
-        path: 'echartsExample',
+        path: 'echarts-example',
         name: 'echartsExample',
         meta: { title: 'ECharts 示例' },
         component: () => import('@/views/homeConfiguration/echartsExample/EchartsExample.vue'),

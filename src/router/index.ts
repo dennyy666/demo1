@@ -17,7 +17,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/layout',
     name: 'layout',
-    redirect: '/layout/homeConfiguration/heroManage',
+    redirect: '/layout/home-configuration/hero-manage',
     component: () => import('@/layout/MainLayout.vue'),
     children: layoutChildren,
   },
