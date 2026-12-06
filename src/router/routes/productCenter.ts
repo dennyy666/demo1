@@ -4,6 +4,7 @@ import type { RouteRecordRaw } from 'vue-router'
 const productCenterRoutes: RouteRecordRaw[] = [
   {
     path: 'product-center',
+    redirect: { name: 'productList' },
     meta: { title: '商品中心' },
     children: [
       {

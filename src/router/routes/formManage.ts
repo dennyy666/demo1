@@ -4,6 +4,7 @@ import type { RouteRecordRaw } from 'vue-router'
 const formManageRoutes: RouteRecordRaw[] = [
   {
     path: 'form-manage',
+    redirect: { name: 'updatePassword' },
     meta: { title: '表单管理' },
     children: [
       {

@@ -4,6 +4,7 @@ import type { RouteRecordRaw } from 'vue-router'
 const homeConfigurationRoutes: RouteRecordRaw[] = [
   {
     path: 'home-configuration',
+    redirect: { name: 'heroManage' },
     meta: { title: '首页配置' },
     children: [
       {
