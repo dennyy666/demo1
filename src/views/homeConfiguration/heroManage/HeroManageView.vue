@@ -4,8 +4,8 @@
             <div class="card-header">
                 <span class="title">英雄列表</span>
                 <div>
-                    <el-button type="danger" @click="batchDelete">批量删除</el-button>
-                    <el-button type="primary" @click="addHero">新增英雄</el-button>
+                    <el-button v-permission="PERM.batchDelete" type="danger" @click="batchDelete">批量删除</el-button>
+                    <el-button v-permission="PERM.add" type="primary" @click="addHero">新增英雄</el-button>
                 </div>
 
             </div>
@@ -27,9 +27,12 @@
             <el-table-column prop="remark" label="备注" show-overflow-tooltip />
             <el-table-column label="操作" fixed="right">
                 <template #default="{ row }">
-                    <el-button type="primary" link @click="openEditDialog(row as HeroItem)">编辑</el-button>
-                    <el-button type="primary" link @click="viewHero(row as HeroItem)">查看</el-button>
-                    <el-button type="danger" link @click="deleteHero(row.id, row.name)">删除</el-button>
+                    <el-button v-permission="PERM.edit" type="primary" link
+                        @click="openEditDialog(row as HeroItem)">编辑</el-button>
+                    <el-button v-permission="PERM.view" type="primary" link
+                        @click="viewHero(row as HeroItem)">查看</el-button>
+                    <el-button v-permission="PERM.delete" type="danger" link
+                        @click="deleteHero(row.id, row.name)">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -90,6 +93,7 @@
 import { http } from "@/utils/request";
 import { ElMessage, ElMessageBox, } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
+import { usePermissionStore } from '@/stores/permission'
 // ========== 类型定义 ==========
 // 英雄列表项数据结构
 interface HeroItem {
@@ -112,8 +116,20 @@ interface SelectOption {
 // ========== 常量 ==========
 const HERO_STORAGE_KEY = 'hero_data'; // localStorage 中保存英雄数据的键名
 
+// 按钮权限码（与后端返回的 permissions 字段对应）
+const PERM = {
+    add: 'hero:add',
+    edit: 'hero:edit',
+    view: 'hero:view',
+    delete: 'hero:delete',
+    batchDelete: 'hero:batchDelete',
+} as const
+
 // ========== 路由 ==========
 const router = useRouter()
+
+// ========== 权限 ==========
+const permissionStore = usePermissionStore()
 
 // ========== 表格与分页状态 ==========
 const allHeroes = ref<HeroItem[]>([]) // 全部英雄数据，未分页
@@ -261,6 +277,7 @@ const handlePageChange = (page: number) => {
 // ========== 查看详情 ==========
 // 跳转到英雄详情页，路由参数为英雄数据 ID
 const viewHero = (row: HeroItem) => {
+    if (!permissionStore.hasPermission(PERM.view)) return
     router.push({ name: 'heroManageDetail', params: { id: row.id } })
 }
 
@@ -269,6 +286,7 @@ const viewHero = (row: HeroItem) => {
 
 // 点击新增英雄：重置表单、清空编辑 ID、打开弹窗
 const addHero = () => {
+    if (!permissionStore.hasPermission(PERM.add)) return
     resetForm()
     editingId.value = null
     dialogFormVisible.value = true;
@@ -286,6 +304,7 @@ const resetForm = () => {
 
 // 打开编辑弹窗，并回填当前行数据
 const openEditDialog = (row: HeroItem) => {
+    if (!permissionStore.hasPermission(PERM.edit)) return
     isEditMode.value = true
     editingId.value = row.id
     form.name = row.name
@@ -350,6 +369,7 @@ const handleSelectionChange = (val: any[]) => {
 
 // 删除单个英雄
 const deleteHero = (id: number, name: string) => {
+    if (!permissionStore.hasPermission(PERM.delete)) return
     ElMessageBox.confirm(
         `是否确认删除英雄${name}?`,
         'Warning',
@@ -372,6 +392,7 @@ const deleteHero = (id: number, name: string) => {
 
 // 批量删除选中的英雄
 const batchDelete = () => {
+    if (!permissionStore.hasPermission(PERM.batchDelete)) return
     if (idSet.value.size == 0) {
         ElMessage.warning('请选择要删除的英雄');
         return

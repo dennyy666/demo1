@@ -38,9 +38,11 @@ import { ArrowRight } from '@element-plus/icons-vue'
 import { openExternalLink } from '@/utils'
 import { useUserStore } from '@/stores/user'
 import { useMenuStore } from '@/stores/menu'
+import { usePermissionStore } from '@/stores/permission'
 
 const store = useUserStore()
 const menuStore = useMenuStore()
+const permissionStore = usePermissionStore()
 
 // ========== 面包屑 ==========
 const route = useRoute()
@@ -76,6 +78,7 @@ const loginOut = async () => {
         })
         localStorage.removeItem('auth_token')
         menuStore.clearMenus()
+        permissionStore.clearPermissions()
         await router.push('/login')
         ElMessage.success('退出登录成功')
     } catch {

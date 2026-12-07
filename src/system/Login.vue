@@ -43,6 +43,7 @@
 import type { FormInstance, FormRules } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
+import { usePermissionStore } from '@/stores/permission'
 import { http } from "@/utils/request";
 const loading = ref(false)
 const router = useRouter()
@@ -99,8 +100,10 @@ const performLogin = async (account: string, _password = '123456') => {
         password: 123456
     }).then((res: any) => {
         console.log('登录响应:', res)
-        const selectUser = res.find((u: { username: string }) => u.username === account)
+        const selectUser = res.find((u: { username: string; permissions?: string[] }) => u.username === account)
         useUserStore().setUser({ name: selectUser.username, avatar: selectUser.avatar, address: selectUser.address, phone: selectUser.phone })
+        // 保存后端返回的按钮权限码
+        usePermissionStore().setPermissions(selectUser.permissions ?? [])
         localStorage.setItem('auth_token', selectUser.token)
         const redirect = (route.query.redirect as string) || '/layout'
         router.replace(redirect)
