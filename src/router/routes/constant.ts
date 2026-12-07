@@ -13,6 +13,12 @@ export const constantRoutes: RouteRecordRaw[] = [
     component: () => import('@/system/Login.vue'),
   },
   {
+    path: '/403',
+    name: 'forbidden',
+    meta: { public: true, hidden: true, title: '403' },
+    component: () => import('@/system/Forbidden.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'notFound',
     meta: { hidden: true, title: '404' },
