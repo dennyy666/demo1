@@ -7,6 +7,7 @@
         <div class="content-box">
             <Breadcrumb />
             <TagsView />
+            <AppMain />
         </div>
     </div>
 
@@ -14,7 +15,8 @@
 <script setup lang="ts">
 import Sidebar from '@/layout/components/Sidebar.vue'
 import Breadcrumb from '@/layout/components/Breadcrumb.vue'
-import TagsView from './components/TagsView.vue';
+import TagsView from './components/TagsView.vue'
+import AppMain from './components/AppMain.vue'
 import { useUserStore } from '@/stores/user'
 
 const store = useUserStore()

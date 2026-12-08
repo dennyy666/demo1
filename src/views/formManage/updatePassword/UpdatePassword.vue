@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+defineOptions({ name: 'updatePassword' })
 import { ref, reactive } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { ElMessage } from 'element-plus'

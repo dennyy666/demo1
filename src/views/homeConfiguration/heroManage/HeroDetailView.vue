@@ -35,6 +35,7 @@
     </el-card>
 </template>
 <script setup lang="ts">
+defineOptions({ name: 'heroManageDetail' })
 import { ElDescriptions, ElDescriptionsItem, ElSkeleton } from 'element-plus'
 import { http } from '@/utils/request'
 

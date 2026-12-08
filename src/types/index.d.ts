@@ -11,6 +11,8 @@ declare module 'vue-router' {
     hidden?: boolean
     /** 菜单图标（预留） */
     icon?: string
+    /** 是否禁止 keep-alive 缓存 */
+    noCache?: boolean
   }
 }
 

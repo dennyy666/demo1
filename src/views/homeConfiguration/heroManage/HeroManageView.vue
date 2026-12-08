@@ -90,6 +90,7 @@
     </el-dialog>
 </template>
 <script setup lang="ts">
+defineOptions({ name: 'heroManage' })
 import { http } from "@/utils/request";
 import { ElMessage, ElMessageBox, } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+defineOptions({ name: 'echartsExample' })
 import * as echarts from 'echarts'
 
 const barChartRef = ref<HTMLElement | null>(null)
