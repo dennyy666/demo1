@@ -2,8 +2,8 @@
     <header>
         <div class="left">
             <span>
-                <el-icon @click="store.toggleCollapse()">
-                    <Expand v-if="store.isCollapsed" />
+                <el-icon @click="appStore.toggleCollapse()">
+                    <Expand v-if="appStore.isCollapsed" />
                     <Fold v-else />
                 </el-icon>
             </span>
@@ -13,11 +13,11 @@
                 </el-breadcrumb-item>
             </el-breadcrumb>
         </div>
-        <div v-if="store.name" class="right">
+        <div v-if="userStore.name" class="right">
             <el-dropdown trigger="hover">
                 <div class="user-menu">
                     <img :src="avatarUrl" alt="avatar" />
-                    <span>{{ store.name }}</span>
+                    <span>{{ userStore.name }}</span>
                     <el-icon class="el-icon--right">
                         <arrow-down />
                     </el-icon>
@@ -37,11 +37,13 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { openExternalLink } from '@/utils'
 import { useUserStore } from '@/stores/user'
+import { useAppStore } from '@/stores/app'
 import { useMenuStore } from '@/stores/menu'
 import { usePermissionStore } from '@/stores/permission'
 import { useTagsViewStore } from '@/stores/tagsView'
 
-const store = useUserStore()
+const userStore = useUserStore()
+const appStore = useAppStore()
 const menuStore = useMenuStore()
 const permissionStore = usePermissionStore()
 const tagsViewStore = useTagsViewStore()
@@ -65,7 +67,7 @@ const avatarUrl = computed(() => {
         'avatar1.png': new URL('@/assets/avatar1.png', import.meta.url).href,
         'avatar2.png': new URL('@/assets/avatar2.png', import.meta.url).href,
     }
-    return map[store.avatar] || ''
+    return map[userStore.avatar] || ''
 })
 const router = useRouter()
 const openGithub = () => {
@@ -88,26 +90,6 @@ const loginOut = async () => {
 
     }
 }
-
-const open = () => {
-    ElMessageBox.confirm(
-        '您确定要退出Vue3 admin',
-        'Warning',
-        {
-            confirmButtonText: '是',
-            cancelButtonText: '否',
-            type: 'warning',
-        }
-    )
-        .then(() => {
-            router.push('/login')
-            ElMessage.success('退出登录成功')
-        })
-        .catch(() => {
-
-        })
-}
-
 
 </script>
 <style scoped lang="less">

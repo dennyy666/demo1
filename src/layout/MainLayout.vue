@@ -1,11 +1,11 @@
 <template>
     <div class="pags-contain">
-        <aside class="sidebar" :class="{ collapsed: store.isCollapsed }">
-            <Sidebar />
+        <aside class="sidebar" :class="{ collapsed: appStore.isCollapsed }">
+            <AppSidebar />
         </aside>
 
         <div class="content-box">
-            <Breadcrumb />
+            <AppHeader />
             <TagsView />
             <AppMain />
         </div>
@@ -13,13 +13,13 @@
 
 </template>
 <script setup lang="ts">
-import Sidebar from '@/layout/components/Sidebar.vue'
-import Breadcrumb from '@/layout/components/Breadcrumb.vue'
+import AppSidebar from '@/layout/components/AppSidebar.vue'
+import AppHeader from '@/layout/components/AppHeader.vue'
 import TagsView from './components/TagsView.vue'
 import AppMain from './components/AppMain.vue'
-import { useUserStore } from '@/stores/user'
+import { useAppStore } from '@/stores/app'
 
-const store = useUserStore()
+const appStore = useAppStore()
 </script>
 <style scoped lang="less">
 .pags-contain {
