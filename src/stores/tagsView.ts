@@ -110,4 +110,10 @@ export const useTagsViewStore = defineStore('tagsView', () => {
     delAllViews,
     refreshView,
   }
+}, {
+  // 刷新页面后恢复已打开的标签页（仅当前浏览器会话有效）
+  persist: {
+    storage: sessionStorage,
+    pick: ['visitedViews'],
+  },
 })
