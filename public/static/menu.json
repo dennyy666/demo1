@@ -13,6 +13,12 @@
         },
         {
           "id": 12,
+          "title": "战士管理",
+          "type": "page",
+          "path": "/layout/home-configuration/warrior-manage"
+        },
+        {
+          "id": 13,
           "title": "ECharts 示例",
           "type": "page",
           "path": "/layout/home-configuration/echarts-example"

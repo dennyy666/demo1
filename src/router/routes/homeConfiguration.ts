@@ -27,6 +27,12 @@ const homeConfigurationRoutes: RouteRecordRaw[] = [
         ],
       },
       {
+        path: 'warrior-manage',
+        name: 'warriorManage',
+        meta: { title: '战士管理' },
+        component: () => import('@/views/homeConfiguration/warriorManage/WarriorManageView.vue'),
+      },
+      {
         path: 'echarts-example',
         name: 'echartsExample',
         meta: { title: 'ECharts 示例' },
