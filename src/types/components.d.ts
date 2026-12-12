@@ -12,6 +12,9 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    BaseForm: typeof import('./../components/base-form/BaseForm.vue')['default']
+    BaseFormActions: typeof import('./../components/base-form/BaseFormActions.vue')['default']
+    BaseFormItem: typeof import('./../components/base-form/BaseFormItem.vue')['default']
     ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
     ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
     ElButton: typeof import('element-plus/es')['ElButton']
@@ -35,6 +38,7 @@ declare module 'vue' {
     ElTable: typeof import('element-plus/es')['ElTable']
     ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
     ElTag: typeof import('element-plus/es')['ElTag']
+    ElTooltip: typeof import('element-plus/es')['ElTooltip']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     TestButton: typeof import('./../components/TestButton.vue')['default']
@@ -43,6 +47,9 @@ declare module 'vue' {
 
 // For TSX support
 declare global {
+  const BaseForm: typeof import('./../components/base-form/BaseForm.vue')['default']
+  const BaseFormActions: typeof import('./../components/base-form/BaseFormActions.vue')['default']
+  const BaseFormItem: typeof import('./../components/base-form/BaseFormItem.vue')['default']
   const ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
   const ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
   const ElButton: typeof import('element-plus/es')['ElButton']
@@ -66,6 +73,7 @@ declare global {
   const ElTable: typeof import('element-plus/es')['ElTable']
   const ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
   const ElTag: typeof import('element-plus/es')['ElTag']
+  const ElTooltip: typeof import('element-plus/es')['ElTooltip']
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
   const TestButton: typeof import('./../components/TestButton.vue')['default']
