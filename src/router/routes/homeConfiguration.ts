@@ -38,6 +38,12 @@ const homeConfigurationRoutes: RouteRecordRaw[] = [
         meta: { title: 'ECharts 示例' },
         component: () => import('@/views/homeConfiguration/echartsExample/EchartsExample.vue'),
       },
+      {
+        path: 'slider-verify',
+        name: 'sliderVerify',
+        meta: { title: '滑块验证' },
+        component: () => import('@/views/homeConfiguration/sliderVerify/SliderVerify.vue'),
+      },      
     ],
   },
 ]

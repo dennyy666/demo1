@@ -22,6 +22,12 @@
           "title": "ECharts 示例",
           "type": "page",
           "path": "/layout/home-configuration/echarts-example"
+        },
+        {
+          "id": 14,
+          "title": "滑块验证",
+          "type": "page",
+          "path": "/layout/home-configuration/slider-verify"
         }
       ]
     },

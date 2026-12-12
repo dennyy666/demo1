@@ -39,8 +39,14 @@ declare module 'vue' {
     ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
     ElTag: typeof import('element-plus/es')['ElTag']
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
+    FieldInput: typeof import('./../components/schema-form/fields/FieldInput.vue')['default']
+    FieldSelect: typeof import('./../components/schema-form/fields/FieldSelect.vue')['default']
+    ModalSchemaForm: typeof import('./../components/schema-form/variants/ModalSchemaForm.vue')['default']
+    QuerySchemaForm: typeof import('./../components/schema-form/variants/QuerySchemaForm.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SchemaForm: typeof import('./../components/schema-form/core/SchemaForm.vue')['default']
+    SchemaFormPage: typeof import('./../components/schema-form/variants/SchemaFormPage.vue')['default']
     TestButton: typeof import('./../components/TestButton.vue')['default']
   }
 }
@@ -74,7 +80,13 @@ declare global {
   const ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
   const ElTag: typeof import('element-plus/es')['ElTag']
   const ElTooltip: typeof import('element-plus/es')['ElTooltip']
+  const FieldInput: typeof import('./../components/schema-form/fields/FieldInput.vue')['default']
+  const FieldSelect: typeof import('./../components/schema-form/fields/FieldSelect.vue')['default']
+  const ModalSchemaForm: typeof import('./../components/schema-form/variants/ModalSchemaForm.vue')['default']
+  const QuerySchemaForm: typeof import('./../components/schema-form/variants/QuerySchemaForm.vue')['default']
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
+  const SchemaForm: typeof import('./../components/schema-form/core/SchemaForm.vue')['default']
+  const SchemaFormPage: typeof import('./../components/schema-form/variants/SchemaFormPage.vue')['default']
   const TestButton: typeof import('./../components/TestButton.vue')['default']
 }
