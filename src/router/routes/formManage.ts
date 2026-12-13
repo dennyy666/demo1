@@ -25,6 +25,12 @@ const formManageRoutes: RouteRecordRaw[] = [
         meta: { title: '审核管理' },
         component: () => import('@/views/formManage/auditManagement/AuditManagement.vue'),
       },
+      {
+        path: 'user',
+        name: 'user',
+        meta: { title: '用户管理' },
+        component: () => import('@/views/formManage/user/index.vue'),   // ← 只指向页面
+      }
     ],
   },
 ]

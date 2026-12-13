@@ -1,0 +1,33 @@
+<!-- QuerySchemaForm.vue -->
+<script setup lang="ts">
+import SchemaForm from '../core/SchemaForm.vue'
+import { useSchemaForm } from '../core/useSchemaForm'
+import type { FormField } from '../core/types'
+
+// [落地扩展] 支持业务侧注入字段
+const props = defineProps<{ fields?: FormField[] }>()
+const emit = defineEmits<{ search: [data: Record<string, any>] }>()
+
+const defaultFields: FormField[] = [
+  { prop: 'keyword', label: '关键字', type: 'input' },
+  { prop: 'status', label: '状态', type: 'select',
+    options: [{ label: '启用', value: 1 }, { label: '停用', value: 0 }] },
+]
+
+const { model, fields, formRef, getValues, resetFields } = useSchemaForm(props.fields ?? defaultFields)
+
+const search = () => emit('search', getValues())   // 不校验，直接取值
+
+const reset = () => {
+  resetFields()
+  search()
+}
+</script>
+
+<template>
+  <div class="query-bar">
+    <SchemaForm ref="formRef" :model="model" :fields="fields" />
+    <el-button type="primary" @click="search">查询</el-button>
+    <el-button @click="reset">重置</el-button>
+  </div>
+</template>
