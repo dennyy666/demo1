@@ -53,11 +53,41 @@
           "type": "page",
           "path": "/layout/form-manage/audit-management"
         },{
-          
+
           "id": 24,
           "title": "用户管理",
           "type": "page",
           "path": "/layout/form-manage/user"
+        },
+        {
+          "id": 25,
+          "title": "表单1",
+          "type": "page",
+          "path": "/layout/form-manage/form1"
+        },
+        {
+          "id": 26,
+          "title": "表单2",
+          "type": "page",
+          "path": "/layout/form-manage/form2"
+        },
+        {
+          "id": 27,
+          "title": "表单3",
+          "type": "page",
+          "path": "/layout/form-manage/form3"
+        },
+        {
+          "id": 28,
+          "title": "表单4",
+          "type": "page",
+          "path": "/layout/form-manage/form4"
+        },
+        {
+          "id": 29,
+          "title": "表单5",
+          "type": "page",
+          "path": "/layout/form-manage/form5"
         }
       ]
     },
