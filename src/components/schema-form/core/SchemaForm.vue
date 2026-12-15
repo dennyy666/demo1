@@ -1,24 +1,28 @@
-<!-- SchemaForm.vue -->
+<!-- src/components/schema-form/core/SchemaForm.vue -->
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, useSlots } from 'vue'
 import type { FormField } from './types'
+import { resolveField } from '../fields'
 
 const props = defineProps<{
   model: Record<string, any>
   fields: FormField[]
 }>()
 
+const slots = useSlots()
 const elFormRef = ref()
 
-// 把 ElForm 的方法以同名语义暴露给外部（useSchemaForm 会调到这里）
+const hasFieldSlot = (prop: string) => !!slots[`field-${prop}`]
+
 const validate = () => elFormRef.value.validate()
 const resetFields = () => elFormRef.value.resetFields()
+const clearValidate = () => elFormRef.value.clearValidate()
 
-defineExpose({ validate, resetFields })
+defineExpose({ validate, resetFields, clearValidate })
 </script>
 
 <template>
-  <el-form ref="elFormRef" :model="model" label-width="90px">
+  <el-form ref="elFormRef" :model="model" label-width="100px">
     <el-form-item
       v-for="field in fields"
       :key="field.prop"
@@ -26,23 +30,20 @@ defineExpose({ validate, resetFields })
       :label="field.label"
       :rules="field.rules"
     >
-      <el-input
-        v-if="field.type === 'input'"
-        v-model="model[field.prop]"
-        :placeholder="field.placeholder"
+      <!-- 逃生舱：业务侧用 #field-[prop] 覆盖任意字段的内容渲染 -->
+      <slot
+        v-if="hasFieldSlot(field.prop)"
+        :name="`field-${field.prop}`"
+        :field="field"
+        :model="model"
       />
-      <el-select
-        v-else-if="field.type === 'select'"
+      <!-- 常规：走注册表按 field.type 渲染 -->
+      <component
+        v-else
+        :is="resolveField(field.type)"
         v-model="model[field.prop]"
-        :placeholder="field.placeholder"
-      >
-        <el-option
-          v-for="opt in field.options"
-          :key="opt.value"
-          :label="opt.label"
-          :value="opt.value"
-        />
-      </el-select>
+        :field="field"
+      />
     </el-form-item>
   </el-form>
 </template>

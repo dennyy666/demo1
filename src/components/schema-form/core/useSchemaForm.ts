@@ -1,20 +1,38 @@
-// useSchemaForm.ts
+// src/components/schema-form/core/useSchemaForm.ts
 import { reactive, ref } from 'vue'
 import type { FormField } from './types'
 
 export function useSchemaForm(fields: FormField[], initial: Record<string, any> = {}) {
-  // 1. 状态：model 和字段元数据
-  const model = reactive({ ...initial })
+  const model = reactive<Record<string, any>>({ ...initial })
   const fieldList = fields
-
-  // 2. 指向 SchemaForm 组件实例的 ref（由使用方在模板里绑定）
   const formRef = ref()
 
-  // 3. 暴露语义化能力，内部不关心 ElForm 的细节
   const validate = () => formRef.value?.validate()
   const resetFields = () => formRef.value?.resetFields()
   const getValues = () => ({ ...model })
   const setValues = (data: Record<string, any>) => Object.assign(model, data)
 
-  return { model, fields: fieldList, formRef, validate, resetFields, getValues, setValues }
+  /**
+   * 显式重置 model 到指定初始值，不依赖 ElForm 的 resetFields 行为。
+   * 弹窗场景：open 时回填过，resetFields 会重置到"首次挂载值"而不是空表单，
+   * 所以弹窗变体用 resetModel 替代。
+   */
+  const resetModel = (nextInitial: Record<string, any> = initial) => {
+    for (const f of fieldList) {
+      model[f.prop] = undefined
+    }
+    Object.assign(model, nextInitial)
+    formRef.value?.clearValidate()
+  }
+
+  return {
+    model,
+    fields: fieldList,
+    formRef,
+    validate,
+    resetFields,
+    resetModel,
+    getValues,
+    setValues,
+  }
 }
