@@ -88,6 +88,36 @@
           "title": "表单5",
           "type": "page",
           "path": "/layout/form-manage/form5"
+        },
+        {
+          "id": 30,
+          "title": "搜索表单1",
+          "type": "page",
+          "path": "/layout/form-manage/search-form1"
+        },
+        {
+          "id": 31,
+          "title": "搜索表单2",
+          "type": "page",
+          "path": "/layout/form-manage/search-form2"
+        },
+        {
+          "id": 32,
+          "title": "搜索表单3",
+          "type": "page",
+          "path": "/layout/form-manage/search-form3"
+        },
+        {
+          "id": 33,
+          "title": "搜索表单4",
+          "type": "page",
+          "path": "/layout/form-manage/search-form4"
+        },
+        {
+          "id": 34,
+          "title": "搜索表单5",
+          "type": "page",
+          "path": "/layout/form-manage/search-form5"
         }
       ]
     },

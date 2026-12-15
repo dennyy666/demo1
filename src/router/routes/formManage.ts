@@ -60,7 +60,37 @@ const formManageRoutes: RouteRecordRaw[] = [
         name: 'form5',
         meta: { title: '表单5' },
         component: () => import('@/views/formManage/forms/form5.vue'),
-      }
+      },
+      {
+        path: 'search-form1',
+        name: 'SearchForm1',
+        meta: { title: '搜索表单1' },
+        component: () => import('@/views/formManage/search-forms/SearchForm1.vue'),
+      },
+      {
+        path: 'search-form2',
+        name: 'SearchForm2',
+        meta: { title: '搜索表单2' },
+        component: () => import('@/views/formManage/search-forms/SearchForm2.vue'),
+      },
+      {
+        path: 'search-form3',
+        name: 'SearchForm3',
+        meta: { title: '搜索表单3' },
+        component: () => import('@/views/formManage/search-forms/SearchForm3.vue'),
+      },
+      {
+        path: 'search-form4',
+        name: 'SearchForm4',
+        meta: { title: '搜索表单4' },
+        component: () => import('@/views/formManage/search-forms/SearchForm4.vue'),
+      },
+      {
+        path: 'search-form5',
+        name: 'SearchForm5',
+        meta: { title: '搜索表单5' },
+        component: () => import('@/views/formManage/search-forms/SearchForm5.vue'),
+      },
     ],
   },
 ]
