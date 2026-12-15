@@ -82,7 +82,7 @@ defineExpose({ open, close, validate, getValues })
     append-to-body
     @closed="handleClosed"
   >
-    <SchemaForm ref="formRef" :model="model" :fields="fields">
+    <SchemaForm ref="formRef" :model="model" :fields="fields" class="operation-modal-form">
       <!-- 插槽透传：业务侧通过 #field-[prop] 覆盖任意字段 -->
       <template v-for="(_, name) in $slots" #[name]="scope">
         <slot :name="name" v-bind="scope" />
@@ -97,3 +97,33 @@ defineExpose({ open, close, validate, getValues })
     </template>
   </el-dialog>
 </template>
+
+<style scoped lang="less">
+/* 表单整体：固定内容宽度 + 居中，label 和控件天然对齐 */
+.operation-modal-form {
+  width: 340px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 4px 0;
+
+  :deep(.el-form-item) {
+    margin-bottom: 18px;
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: 14px;
+    font-weight: 500;
+    color: #606266;
+  }
+
+  :deep(.el-input),
+  :deep(.el-select) {
+    width: 100%;
+  }
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+</style>
