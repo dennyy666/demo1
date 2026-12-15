@@ -122,8 +122,4 @@ defineExpose({ open, close, validate, getValues })
   }
 }
 
-.dialog-footer {
-  display: flex;
-  justify-content: flex-end;
-}
 </style>
