@@ -15,6 +15,7 @@ declare module 'vue' {
     BaseForm: typeof import('./../components/base-form/BaseForm.vue')['default']
     BaseFormActions: typeof import('./../components/base-form/BaseFormActions.vue')['default']
     BaseFormItem: typeof import('./../components/base-form/BaseFormItem.vue')['default']
+    DataTable: typeof import('./../components/DataTable/DataTable.vue')['default']
     ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
     ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
     ElButton: typeof import('element-plus/es')['ElButton']
@@ -27,6 +28,7 @@ declare module 'vue' {
     ElDropdown: typeof import('element-plus/es')['ElDropdown']
     ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
     ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
+    ElEmpty: typeof import('element-plus/es')['ElEmpty']
     ElForm: typeof import('element-plus/es')['ElForm']
     ElFormItem: typeof import('element-plus/es')['ElFormItem']
     ElIcon: typeof import('element-plus/es')['ElIcon']
@@ -61,6 +63,9 @@ declare module 'vue' {
     SchemaFormPage: typeof import('./../components/schema-form/variants/SchemaFormPage.vue')['default']
     TestButton: typeof import('./../components/TestButton.vue')['default']
   }
+  export interface GlobalDirectives {
+    vLoading: typeof import('element-plus/es')['ElLoadingDirective']
+  }
 }
 
 // For TSX support
@@ -68,6 +73,7 @@ declare global {
   const BaseForm: typeof import('./../components/base-form/BaseForm.vue')['default']
   const BaseFormActions: typeof import('./../components/base-form/BaseFormActions.vue')['default']
   const BaseFormItem: typeof import('./../components/base-form/BaseFormItem.vue')['default']
+  const DataTable: typeof import('./../components/DataTable/DataTable.vue')['default']
   const ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
   const ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
   const ElButton: typeof import('element-plus/es')['ElButton']
@@ -80,6 +86,7 @@ declare global {
   const ElDropdown: typeof import('element-plus/es')['ElDropdown']
   const ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
   const ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
+  const ElEmpty: typeof import('element-plus/es')['ElEmpty']
   const ElForm: typeof import('element-plus/es')['ElForm']
   const ElFormItem: typeof import('element-plus/es')['ElFormItem']
   const ElIcon: typeof import('element-plus/es')['ElIcon']
