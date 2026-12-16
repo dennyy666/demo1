@@ -32,6 +32,24 @@ const formManageRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/formManage/user/index.vue'),   // ← 只指向页面
       },
       {
+        path: 'form1',
+        name: 'form1',
+        meta: { title: '表单1' },
+        component: () => import('@/views/formManage/forms/forms1.vue'),
+      },
+      {
+        path: 'form2',
+        name: 'form2',
+        meta: { title: '表单2' },
+        component: () => import('@/views/formManage/forms/forms2.vue'),
+      },
+      {
+        path: 'form3',
+        name: 'form3',
+        meta: { title: '表单3' },
+        component: () => import('@/views/formManage/forms/forms3.vue'),
+      },
+      {
         path: 'dialog-form1',
         name: 'DialogForm1',
         meta: { title: '弹窗表单1' },
