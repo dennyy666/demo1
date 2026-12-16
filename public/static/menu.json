@@ -61,33 +61,33 @@
         },
         {
           "id": 25,
-          "title": "表单1",
+          "title": "弹窗表单1",
           "type": "page",
-          "path": "/layout/form-manage/form1"
+          "path": "/layout/form-manage/dialog-form1"
         },
         {
           "id": 26,
-          "title": "表单2",
+          "title": "弹窗表单2",
           "type": "page",
-          "path": "/layout/form-manage/form2"
+          "path": "/layout/form-manage/dialog-form2"
         },
         {
           "id": 27,
-          "title": "表单3",
+          "title": "弹窗表单3",
           "type": "page",
-          "path": "/layout/form-manage/form3"
+          "path": "/layout/form-manage/dialog-form3"
         },
         {
           "id": 28,
-          "title": "表单4",
+          "title": "弹窗表单4",
           "type": "page",
-          "path": "/layout/form-manage/form4"
+          "path": "/layout/form-manage/dialog-form4"
         },
         {
           "id": 29,
-          "title": "表单5",
+          "title": "弹窗表单5",
           "type": "page",
-          "path": "/layout/form-manage/form5"
+          "path": "/layout/form-manage/dialog-form5"
         },
         {
           "id": 30,
