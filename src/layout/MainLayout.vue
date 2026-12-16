@@ -32,10 +32,46 @@ const appStore = useAppStore()
         flex-shrink: 0;
         background-color: #001529;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
         transition: width 300ms ease-in-out;
 
         &.collapsed {
             width: 0;
+        }
+
+        // 头部固定，菜单区域占满剩余高度并可纵向滚动
+        :deep(.head),
+        :deep(.line) {
+            flex-shrink: 0;
+        }
+
+        :deep(.el-menu) {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            // Firefox
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+
+            // Chrome / Edge / Safari
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background-color: rgba(255, 255, 255, 0.2);
+                border-radius: 3px;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.35);
+                }
+            }
         }
     }
 
