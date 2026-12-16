@@ -1,30 +1,34 @@
 <!--
   运行前提：
-  1. main.ts 中已 app.use(ElementPlus) 并引入样式
-  2. Vue >= 3.3（使用了 defineOptions / defineEmits 类型语法）
-  3. Element Plus >= 2.3
+  1. Vue >= 3.3（使用 <script setup generic="...">）
+  2. Element Plus >= 2.3
+  3. vue-tsc >= 1.6（模板类型推断）
 -->
-<script setup lang="ts">
+<script
+  setup
+  lang="ts"
+  generic="T extends Record<string, any>"
+>
 import { computed, nextTick, ref, useAttrs, watch } from 'vue'
 import type { TableInstance } from 'element-plus'
 
 defineOptions({ inheritAttrs: false })
 
-type RowKey = string | ((row: any) => string)
+/* ==================== 类型 ==================== */
 
-interface Props {
-  /** 表格数据（受控，由外部通过请求/缓存维护） */
-  data?: any[]
-  /** 加载态 */
+/** 行唯一标识：T 的字段名，或自定义取值函数 */
+type RowKey<T> = keyof T | ((row: T) => string | number)
+
+interface Props<T extends Record<string, any>> {
+  /** 表格数据（受控，由外部整体替换） */
+  data?: T[]
   loading?: boolean
-  /** 行唯一标识，选择列跨页保留依赖它 */
-  rowKey?: RowKey
+  /** 行唯一标识，选择列跨页保留依赖它；不传时默认取 row['id'] */
+  rowKey?: RowKey<T>
 
   /* ---------------- 分页 ---------------- */
   total?: number
-  /** 当前页，支持 v-model:page */
   page?: number
-  /** 每页条数，支持 v-model:pageSize */
   pageSize?: number
   pageSizes?: number[]
   paginationLayout?: string
@@ -34,12 +38,11 @@ interface Props {
 
   /* ---------------- 选择 ---------------- */
   selectable?: boolean
-  /** 跨页保留选中项 */
   reserveSelection?: boolean
   /** 受控选中行，支持 v-model:selection */
-  selection?: any[]
+  selection?: T[]
   selectionWidth?: number | string
-  selectableFn?: (row: any, index: number) => boolean
+  selectableFn?: (row: T, index: number) => boolean
 
   /* ---------------- 空态 / 外观 ---------------- */
   emptyText?: string
@@ -50,10 +53,9 @@ interface Props {
   size?: '' | 'large' | 'default' | 'small'
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props<T>>(), {
   data: () => [],
   loading: false,
-  rowKey: 'id',
   total: 0,
   page: 1,
   pageSize: 20,
@@ -74,24 +76,28 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
   (e: 'update:page', page: number): void
   (e: 'update:pageSize', pageSize: number): void
-  (e: 'update:selection', rows: any[]): void
+  (e: 'update:selection', rows: T[]): void
   (e: 'pagination-change', payload: { page: number; pageSize: number }): void
-  (e: 'selection-change', rows: any[]): void
+  (e: 'selection-change', rows: T[]): void
 }>()
 
 /* ==================== $attrs 分发 ==================== */
+
 const attrs = useAttrs()
-// class / style 挂在根节点，其余属性与事件透传给 el-table
-const rootClass = computed(() => attrs.class)
-const rootStyle = computed(() => attrs.style)
-const tableAttrs = computed(() => {
-  const { class: _class, style: _style, ...rest } = attrs
+const rootClass = computed(() => attrs.class as any)
+const rootStyle = computed(() => attrs.style as any)
+
+const tableAttrs = computed<Record<string, any>>(() => {
+  const rest: Record<string, any> = { ...attrs }
+  delete rest.class
+  delete rest.style
   return rest
 })
 
 const tableRef = ref<TableInstance>()
 
 /* ==================== 分页 ==================== */
+
 const innerPage = ref(props.page)
 const innerPageSize = ref(props.pageSize)
 
@@ -105,7 +111,7 @@ watch(
 )
 
 function handleCurrentChange(page: number) {
-  // el-pagination 在 size 变化时可能联动触发 current-change，做一次幂等保护
+  // 幂等保护：size 变化时 el-pagination 可能联动触发 current-change
   if (page === innerPage.value) return
   innerPage.value = page
   emit('update:page', page)
@@ -121,22 +127,42 @@ function handleSizeChange(size: number) {
 }
 
 /* ==================== 选择 ==================== */
-const getRowKey = (row: any): string =>
-  typeof props.rowKey === 'function' ? props.rowKey(row) : String(row[props.rowKey])
 
-function handleSelectionChange(rows: any[]) {
+function getRowKey(row: T): string {
+  const key = props.rowKey ?? ('id' as keyof T)
+  if (typeof key === 'function') return String(key(row))
+  return String(row[key])
+}
+
+/** 传给 el-table 的 row-key：把 keyof T 转成 string，函数则包装为 (row: any) => string */
+const tableRowKey = computed<string | ((row: any) => string)>(() => {
+  const key = props.rowKey ?? ('id' as keyof T)
+  if (typeof key === 'function') {
+    return (row: any) => String(key(row as T))
+  }
+  return String(key)
+})
+
+/** 传给 el-table-column 的 selectable，把 any 收窄为 T */
+const tableSelectable = computed<((row: any, index: number) => boolean) | undefined>(() => {
+  const fn = props.selectableFn
+  if (!fn) return undefined
+  return (row: any, index: number) => fn(row as T, index)
+})
+
+function handleSelectionChange(rows: T[]) {
   emit('update:selection', rows)
   emit('selection-change', rows)
 }
 
 // 选中回显：外部传入 selection 时，把当前页命中的行勾上
-// 依赖 row-key 唯一稳定；reserve-selection 会保留跨页的选中项
+// 依赖 row-key 唯一稳定；reserve-selection 会保留跨页选中项
 watch(
   () => [props.selection, props.data] as const,
-  async () => {
-    if (!props.selectable || !props.selection) return
+  async ([selection]) => {
+    if (!props.selectable || !selection) return
     await nextTick()
-    const selectedKeys = new Set(props.selection.map(getRowKey))
+    const selectedKeys = new Set(selection.map((r) => getRowKey(r)))
     props.data.forEach((row) => {
       tableRef.value?.toggleRowSelection(row, selectedKeys.has(getRowKey(row)))
     })
@@ -145,17 +171,18 @@ watch(
 )
 
 /* ==================== 对外方法 ==================== */
+
 function clearSelection() {
   // el-table 内部会 emit selection-change，无需手动再 emit
   tableRef.value?.clearSelection()
 }
 
-function toggleRowSelection(row: any, selected?: boolean) {
+function toggleRowSelection(row: T, selected?: boolean) {
   tableRef.value?.toggleRowSelection(row, selected)
 }
 
-function getSelection(): any[] {
-  return tableRef.value?.getSelectionRows() ?? []
+function getSelection(): T[] {
+  return (tableRef.value?.getSelectionRows() as T[]) ?? []
 }
 
 function refreshLayout() {
@@ -163,6 +190,7 @@ function refreshLayout() {
 }
 
 defineExpose({
+  /** 原始 el-table 实例，作为 escape hatch */
   tableRef,
   clearSelection,
   toggleRowSelection,
@@ -179,7 +207,7 @@ defineExpose({
       v-loading="loading"
       :class="{ 'data-table__table--flex': !height && !maxHeight }"
       :data="data"
-      :row-key="rowKey"
+      :row-key="tableRowKey"
       :height="height"
       :max-height="maxHeight"
       :border="border"
@@ -193,7 +221,7 @@ defineExpose({
         type="selection"
         :width="selectionWidth"
         :reserve-selection="reserveSelection"
-        :selectable="selectableFn"
+        :selectable="tableSelectable"
       />
 
       <!-- 列内容完全交给使用方 -->

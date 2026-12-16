@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
+import type { ComponentExposed } from 'vue-component-type-helpers'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import DataTable from '@/components/DataTable/DataTable.vue'
 
@@ -14,12 +15,17 @@ const query = reactive({ page: 1, pageSize: 10 })
 const list = ref<UserItem[]>([])
 const total = ref(0)
 const loading = ref(false)
+
+// 泛型推断：DataTable 的 T 由 :data="list" 推断为 UserItem
+// 因此 selectedRows 必须且只能是 UserItem[]
 const selectedRows = ref<UserItem[]>([])
+
+const tableRef = ref<ComponentExposed<typeof DataTable>>()
 
 async function fetchList() {
   loading.value = true
   try {
-    await new Promise((r) => setTimeout(r, 300)) // 模拟接口
+    await new Promise((r) => setTimeout(r, 300))
     const all: UserItem[] = Array.from({ length: 42 }, (_, i) => ({
       id: i + 1,
       name: `用户 ${i + 1}`,
@@ -45,8 +51,29 @@ async function onDelete(row: UserItem) {
 }
 
 function batchDelete() {
+  // selectedRows 类型为 UserItem[]，无需 any
   if (!selectedRows.value.length) return ElMessage.warning('请先选择数据')
   ElMessage.success(`已选择 ${selectedRows.value.length} 条（含跨页）`)
+}
+
+/** 演示通过 ref 调用暴露方法，返回值类型为 UserItem[] */
+function selectFirstRow() {
+  const first = list.value[0]
+  if (!first) return
+  // 参数 row 类型为 UserItem
+  tableRef.value?.toggleRowSelection(first, true)
+}
+
+/** 演示 selectableFn 参数类型收窄为 UserItem */
+function isRowSelectable(row: UserItem, _index: number) {
+  return row.status === 1
+}
+
+/** 演示 getSelection 返回 UserItem[] */
+function printSelection() {
+  const rows = tableRef.value?.getSelection() ?? []
+  // rows 类型为 UserItem[]，可安全访问 row.id / row.name
+  ElMessage.info(rows.map((r:any) => r.name).join(', '))
 }
 
 onMounted(fetchList)
@@ -58,10 +85,13 @@ onMounted(fetchList)
       <el-button type="primary" @click="batchDelete">
         批量删除（{{ selectedRows.length }}）
       </el-button>
+      <el-button @click="selectFirstRow">勾选第一行</el-button>
+      <el-button @click="printSelection">打印选中项</el-button>
     </div>
 
     <!-- 分页、选择、空态、加载态全部由 DataTable 接管 -->
     <DataTable
+      ref="tableRef"
       v-model:page="query.page"
       v-model:page-size="query.pageSize"
       v-model:selection="selectedRows"
@@ -70,6 +100,7 @@ onMounted(fetchList)
       :total="total"
       row-key="id"
       selectable
+      :selectable-fn="isRowSelectable"
       border
       stripe
       @pagination-change="fetchList"
